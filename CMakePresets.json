@@ -1,0 +1,30 @@
+{
+	"version": 6,
+	"configurePresets": [
+		{
+			"name": "windows-ninja-mingw",
+			"displayName": "Windows - Ninja (MinGW)",
+			"description": "Configure with Ninja generator and MinGW compilers; uses local vcpkg toolchain",
+			"generator": "Ninja",
+			"binaryDir": "${sourceDir}/build/${presetName}",
+			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "RelWithDebInfo",
+				"CMAKE_TOOLCHAIN_FILE": "${sourceDir}/vcpkg/scripts/buildsystems/vcpkg.cmake",
+				"VCPKG_FEATURE_FLAGS": "manifests",
+				"VCPKG_TARGET_TRIPLET": "x64-mingw-dynamic",
+				"CMAKE_C_COMPILER": "gcc",
+				"CMAKE_CXX_COMPILER": "g++"
+			}
+		}
+	],
+	"buildPresets": [
+		{
+			"name": "windows-ninja-mingw",
+			"displayName": "Build (Windows - Ninja MinGW)",
+			"configurePreset": "windows-ninja-mingw",
+			"configuration": "RelWithDebInfo",
+			"verbose": false
+		}
+	]
+}
+
